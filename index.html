@@ -12,22 +12,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Quicksand:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'charm-pink': '#f1c6d9',
-            'charm-rose': '#eeb3c9',
-            'charm-lavender': '#dac2e2',
-            'charm-sky': '#c7d7e8',
-            'charm-blue': '#9cb6cf'
-          },
-          fontFamily: {
-            'display': ['Cormorant Garamond', 'serif'],
-            'body': ['Quicksand', 'sans-serif']
-          }
-        }
+  theme: {
+    extend: {
+      colors: {
+        'charm-pink': '#f1c6d9',
+        'charm-rose': '#eeb3c9',
+        'charm-lavender': '#dac2e2',
+        'charm-sky': '#c7d7e8',
+        'charm-blue': '#9cb6cf',
+        'charm-yellow': '#F9E7A7',
+        'charm-green': '#CBECCB'
+      },
+      fontFamily: {
+        display: ['Cormorant Garamond', 'serif'],
+        body: ['Quicksand', 'sans-serif']
       }
     }
+  }
+}
   </script>
   <style>
     html, body { height: 100%; }
@@ -94,7 +96,8 @@
  </head>
  <body class="h-full font-body bg-white text-gray-700 overflow-x-hidden">
   <div id="app-wrapper" class="w-full h-full overflow-auto"><!-- Sidebar Overlay -->
-   <div id="sidebar-overlay" class="sidebar-overlay fixed inset-0 bg-black/30 z-40" onclick="closeSidebar()"></div><!-- Left Sidebar Menu -->
+   <div id="sidebar-overlay" class="sidebar-overlay fixed inset-0 bg-black/30 z-40" onclick="closeSidebar()"></div>
+   <!-- Left Sidebar Menu -->
    <aside id="sidebar" class="sidebar fixed top-0 left-0 h-full w-72 bg-white shadow-2xl z-50 overflow-y-auto">
     <div class="p-6">
      <div class="flex justify-between items-center mb-8"><span class="font-display text-2xl font-semibold text-charm-rose" id="sidebar-brand">Ralu's Charm</span> <button onclick="closeSidebar()" class="p-2 hover:bg-charm-pink/30 rounded-full transition-colors">
@@ -132,13 +135,28 @@
      </nav><!-- Social Links in Sidebar -->
      <div class="mt-8 pt-6 border-t border-charm-sky/30">
       <p class="text-sm text-charm-blue mb-4 font-medium">Follow Us</p>
-      <div class="flex gap-3"><a href="#" class="w-10 h-10 rounded-full bg-charm-pink/30 flex items-center justify-center hover:bg-charm-rose/40 transition-colors">
-        <svg class="w-5 h-5 text-charm-rose" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-        </svg></a> <a href="#" class="w-10 h-10 rounded-full bg-charm-pink/30 flex items-center justify-center hover:bg-charm-rose/40 transition-colors">
-        <svg class="w-5 h-5 text-charm-rose" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
-        </svg></a> <a href="#" class="w-10 h-10 rounded-full bg-charm-pink/30 flex items-center justify-center hover:bg-charm-rose/40 transition-colors">
-        <svg class="w-5 h-5 text-charm-rose" fill="currentColor" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
-        </svg></a>
+      <div class="flex gap-3">
+        <!--IG ACCOUNT - MENU BAR-->
+        <a href="https://www.instagram.com/ralus.charm/" class="w-10 h-10 rounded-full bg-charm-pink/30 flex items-center justify-center hover:bg-charm-rose/40 transition-colors">
+          <svg class="w-5 h-5 text-charm-rose" fill="currentColor" viewbox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+        </a> 
+      
+        <!--PIN ACCOUNT - MENU BAR-->
+      <a href="https://ro.pinterest.com/ralu_charm25/" class="w-10 h-10 rounded-full bg-charm-pink/30 flex items-center justify-center hover:bg-charm-rose/40 transition-colors">
+        <svg class="w-5 h-5 text-charm-rose" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
+        </svg>
+      </a> 
+      
+      <!--LNKD ACCOUNT - MENU BAR-->
+      <a href="https://www.linkedin.com/company/111130248/" target="_blank" class="w-10 h-10 bg-charm-pink/30 rounded-full flex items-center justify-center hover:bg-charm-blush transition duration-300">
+        <svg class="w-5 h-5 text-charm-rose" fill="currentColor" viewBox="0 0 24 24">
+         <path d="M20.447 20.452H16.89v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.346V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.604 0 4.268 2.372 4.268 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452z"/>
+        </svg>
+      </a>
+
       </div>
      </div>
     </div>
@@ -192,52 +210,58 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
        <div class="max-w-3xl mx-auto text-center">
         <h2 id="about-title-home" class="font-display text-3xl sm:text-4xl font-bold text-gray-800 mb-6">About <span class="text-charm-rose">Ralu's Charm</span></h2>
-        <p id="about-text-home" class="text-gray-600 leading-relaxed text-lg">Welcome to Ralu's Charm — a creative design brand dedicated to bringing elegance and charm to your digital world. We specialize in crafting stunning mockups, thoughtfully designed planners, and custom digital products that help you express your unique style. Every creation is infused with attention to detail and a passion for beautiful design.</p>
+        <p id="about-text-home" class="text-gray-600 leading-relaxed text-lg">Welcome to <b class="text-charm-rose">Ralu's Charm</b> — a creative design brand dedicated to bringing elegance and charm to your digital world. We specialize in crafting stunning mockups, thoughtfully designed planners, and custom digital products that help you express your unique style. Every creation is infused with attention to detail and a passion for beautiful design.</p>
        </div>
       </div>
-     </section><!-- Featured Products Section -->
+     </section>
+     
+     <!-- Featured Products Section -->
      <section class="py-16 sm:py-20 bg-gradient-to-b from-white to-charm-sky/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
        <div class="text-center mb-12">
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-gray-800 mb-4">Featured <span class="text-charm-rose">Products</span></h2>
         <p class="text-gray-600 max-w-2xl mx-auto">Explore our carefully curated collection of digital designs</p>
        </div>
-       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"><!-- Mockups Card -->
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        
+        <!-- Mockups Card -->
         <div class="product-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer" onclick="navigateTo('products')">
-         <div class="w-full h-40 bg-gradient-to-br from-charm-pink to-charm-rose rounded-2xl mb-4 flex items-center justify-center">
-          <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-         </div>
+         <div class="w-full h-40 rounded-2xl mb-4 overflow-hidden">
+        <img src="Mock-ups/sdjh.png" alt="Mockups" class="w-full h-full object-cover"></div>
          <h3 class="font-display text-xl font-semibold text-gray-800 mb-2">Mockups</h3>
          <p class="text-gray-600 text-sm">Professional device and product mockups for stunning presentations</p>
-        </div><!-- Digital Planners Card -->
+        </div>
+        
+
+        
+        <!-- Digital Planners Card -->
         <div class="product-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer" onclick="navigateTo('planners')">
-         <div class="w-full h-40 bg-gradient-to-br from-charm-lavender to-charm-blue rounded-2xl mb-4 flex items-center justify-center">
-          <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-         </div>
+          <div class="w-full h-40 rounded-2xl mb-4 overflow-hidden">
+        <img src="Mock-ups/Strawberry Journal.png" alt="Digital Planner" class="w-full h-full object-cover"></div>
          <h3 class="font-display text-xl font-semibold text-gray-800 mb-2">Digital Planners</h3>
          <p class="text-gray-600 text-sm">Beautiful planners to organize your life with style</p>
-        </div><!-- Printable Designs Card -->
+        </div>
+        
+        <!-- Printable Designs Card -->
         <div class="product-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer" onclick="navigateTo('products')">
-         <div class="w-full h-40 bg-gradient-to-br from-charm-sky to-charm-blue rounded-2xl mb-4 flex items-center justify-center">
-          <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-          </svg>
-         </div>
+           <div class="w-full h-40 rounded-2xl mb-4 overflow-hidden">
+        <img src="Mock-ups/1.png" alt="Digital Planner" class="w-full h-full object-cover"></div>
          <h3 class="font-display text-xl font-semibold text-gray-800 mb-2">Printable Designs</h3>
          <p class="text-gray-600 text-sm">Ready-to-print artwork and decorative elements</p>
-        </div><!-- Creative Templates Card -->
+        </div>
+        
+        <!-- Creative Templates Card -->
         <div class="product-card bg-white rounded-3xl p-6 shadow-lg cursor-pointer" onclick="navigateTo('products')">
-         <div class="w-full h-40 bg-gradient-to-br from-charm-rose to-charm-lavender rounded-2xl mb-4 flex items-center justify-center">
-          <svg class="w-16 h-16 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
-          </svg>
-         </div>
+         <div class="w-full h-40 rounded-2xl mb-4 overflow-hidden">
+        <img src="Mock-ups/111111.png" alt="Digital Planner" class="w-full h-full object-cover"></div>
          <h3 class="font-display text-xl font-semibold text-gray-800 mb-2">Creative Templates</h3>
          <p class="text-gray-600 text-sm">Customizable templates for social media and more</p>
         </div>
        </div>
       </div>
-     </section><!-- Why Choose Us Section -->
+     </section>
+     
+     <!-- Why Choose Us Section -->
      <section class="py-16 sm:py-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
        <div class="text-center mb-12">
@@ -350,7 +374,10 @@
        <div class="text-center mb-12">
         <h1 class="font-display text-4xl sm:text-5xl font-bold text-gray-800 mb-4">Our <span class="gradient-text">Products</span></h1>
         <p class="text-gray-600 max-w-2xl mx-auto">Explore our complete collection of digital designs and creative products</p>
-       </div><!-- Mockups Category -->
+       </div>
+       
+       
+       <!-- Mockups Category -->
        <div class="mb-16">
         <h2 class="font-display text-2xl sm:text-3xl font-semibold text-gray-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-charm-rose/20 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-charm-rose" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -381,7 +408,10 @@
           </div>
          </div>
         </div>
-       </div><!-- Digital Planners Category -->
+       </div>
+       
+       
+       <!-- Digital Planners Category -->
        <div class="mb-16">
         <h2 class="font-display text-2xl sm:text-3xl font-semibold text-gray-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-charm-lavender/30 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-charm-lavender" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -412,7 +442,10 @@
           </div>
          </div>
         </div>
-       </div><!-- Printable Designs Category -->
+       </div>
+       
+       
+       <!-- Printable Designs Category -->
        <div class="mb-16">
         <h2 class="font-display text-2xl sm:text-3xl font-semibold text-gray-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-charm-sky/30 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-charm-blue" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
@@ -446,7 +479,7 @@
        </div>
        
        <!-- Certificates Category -->
-       <div>
+       <div class="mt-16">
         <h2 class="font-display text-2xl sm:text-3xl font-semibold text-gray-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-charm-rose/20 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-charm-rose" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
           </svg></span> Certificates</h2>
@@ -472,48 +505,86 @@
           </div>
           <div class="p-5">
            <h3 class="font-semibold text-gray-800 mb-2">Custom Certificates</h3>
-           <p class="text-sm text-gray-600 mb-3">Tailored to your needs</p><span class="text-charm-rose font-semibold">From $15.00</span>
+           <p class="text-sm text-gray-600 mb-3">Tailored to your needs.</p><span class="text-charm-rose font-semibold">From $15.00</span>
           </div>
          </div>
         </div>
        </div>
 
-       <div>
+       <!--BOOK COVERS PRODUCTS-->
+       <div class="mt-16">
         <h2 class="font-display text-2xl sm:text-3xl font-semibold text-gray-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-charm-rose/20 rounded-full flex items-center justify-center">
           <svg class="w-5 h-5 text-charm-rose" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-          </svg></span> Book Covers</h2>
+          </svg>
+        </span> Book Covers</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
          <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
-          <div class="h-48 bg-gradient-to-br from-charm-pink to-charm-rose flex items-center justify-center"><span class="text-white font-display text-xl">Achievement</span>
+          <div class="h-48 bg-gradient-to-br from-charm-pink to-charm-rose flex items-center justify-center"><span class="text-white font-display text-xl">Christian</span>
           </div>
           <div class="p-5">
-           <h3 class="font-semibold text-gray-800 mb-2">Achievement Certificates</h3>
-           <p class="text-sm text-gray-600 mb-3">Celebrate accomplishments</p><span class="text-charm-rose font-semibold">From $6.00</span>
+           <h3 class="font-semibold text-gray-800 mb-2">Christian Book Covers</h3>
+           <p class="text-sm text-gray-600 mb-3">Creative cover designs for Christian publications.</p><span class="text-charm-rose font-semibold">From $6.00</span>
           </div>
          </div>
          <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
-          <div class="h-48 bg-gradient-to-br from-charm-lavender to-charm-blue flex items-center justify-center"><span class="text-white font-display text-xl">Course</span>
+          <div class="h-48 bg-gradient-to-br from-charm-lavender to-charm-blue flex items-center justify-center"><span class="text-white font-display text-xl">Story</span>
           </div>
           <div class="p-5">
-           <h3 class="font-semibold text-gray-800 mb-2">Course Certificates</h3>
-           <p class="text-sm text-gray-600 mb-3">For educational programs</p><span class="text-charm-rose font-semibold">From $7.00</span>
+           <h3 class="font-semibold text-gray-800 mb-2">Story Book Covers</h3>
+           <p class="text-sm text-gray-600 mb-3">Captivating covers for every story.</p><span class="text-charm-rose font-semibold">From $7.00</span>
           </div>
          </div>
          <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
           <div class="h-48 bg-gradient-to-br from-charm-sky to-charm-lavender flex items-center justify-center"><span class="text-white font-display text-xl">Custom</span>
           </div>
           <div class="p-5">
-           <h3 class="font-semibold text-gray-800 mb-2">Custom Certificates</h3>
-           <p class="text-sm text-gray-600 mb-3">Tailored to your needs</p><span class="text-charm-rose font-semibold">From $15.00</span>
+           <h3 class="font-semibold text-gray-800 mb-2">Custom Book Cover</h3>
+           <p class="text-sm text-gray-600 mb-3">Tailored to your needs.</p><span class="text-charm-rose font-semibold">From $15.00</span>
           </div>
          </div>
         </div>
        </div>
 
 
+       <!--SOCIAL MEDIA GRAPHICS -->
+       <div class="mt-16">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-gray-800 mb-6 flex items-center gap-3"><span class="w-10 h-10 bg-charm-rose/20 rounded-full flex items-center justify-center">
+          <svg class="w-5 h-5 text-charm-rose" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg>
+        </span> Social Media Graphics </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+         <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+          <div class="h-48 bg-gradient-to-br from-charm-pink to-charm-rose flex items-center justify-center"><span class="text-white font-display text-xl">YouTube</span>
+          </div>
+          <div class="p-5">
+           <h3 class="font-semibold text-gray-800 mb-2">YouTube Banners & Thumbnails</h3>
+           <p class="text-sm text-gray-600 mb-3">Eye-catching banners and thumbnails.</p><span class="text-charm-rose font-semibold">From $6.00</span>
+          </div>
+         </div>
+         <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+          <div class="h-48 bg-gradient-to-br from-charm-lavender to-charm-blue flex items-center justify-center"><span class="text-white font-display text-xl">Instagram</span>
+          </div>
+          <div class="p-5">
+           <h3 class="font-semibold text-gray-800 mb-2">Instragram Posts</h3>
+           <p class="text-sm text-gray-600 mb-3">Engaging posts for your brand.</p><span class="text-charm-rose font-semibold">From $7.00</span>
+          </div>
+         </div>
+         <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+          <div class="h-48 bg-gradient-to-br from-charm-sky to-charm-lavender flex items-center justify-center"><span class="text-white font-display text-xl">Podcast</span>
+          </div>
+          <div class="p-5">
+           <h3 class="font-semibold text-gray-800 mb-2">Podcast Cover</h3>
+           <p class="text-sm text-gray-600 mb-3">Professional covers for your podcast.</p><span class="text-charm-rose font-semibold">From $15.00</span>
+          </div>
+         </div>
+        </div>
+       </div>
+
       </div>
      </section>
-    </div><!-- DIGITAL PLANNERS PAGE -->
+    </div>
+    
+    <!-- DIGITAL PLANNERS PAGE -->
     <div id="page-planners" class="page">
      <section class="py-12 sm:py-16 bg-gradient-to-br from-charm-lavender/20 via-white to-charm-sky/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -521,7 +592,9 @@
         <h1 class="font-display text-4xl sm:text-5xl font-bold text-gray-800 mb-4">Digital <span class="gradient-text">Planners</span></h1>
         <p class="text-gray-600 max-w-2xl mx-auto">Organize your life with our beautifully designed digital planners. Compatible with GoodNotes, Notability, and other apps.</p>
        </div>
-       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"><!-- Daily Planner -->
+       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+        
+        <!-- Daily Planner -->
         <div class="product-card bg-white rounded-3xl p-6 shadow-lg">
          <div class="w-full h-40 bg-gradient-to-br from-charm-pink to-charm-rose rounded-2xl mb-4 flex items-center justify-center">
           <div class="text-center text-white">
@@ -533,9 +606,13 @@
          <p class="text-gray-600 text-sm mb-4">Plan each day with detailed schedules, to-do lists, and reflection prompts.</p>
          <div class="flex items-center justify-between">
           <span class="text-charm-rose font-bold text-lg">$8.00</span>
-           <button class="px-4 py-2 bg-charm-pink/20 text-charm-rose rounded-full text-sm font-medium hover:bg-charm-pink/40 transition-colors"> View Details </button>
+          <a href="daily-planners.html" class="px-4 py-2 bg-charm-pink/20 text-charm-rose rounded-full text-sm font-medium hover:bg-charm-pink/40 transition-colors inline-block">
+            View Details
+          </a>
          </div>
-        </div><!-- Weekly Planner -->
+        </div>
+        
+        <!-- Weekly Planner -->
         <div class="product-card bg-white rounded-3xl p-6 shadow-lg">
          <div class="w-full h-40 bg-gradient-to-br from-charm-lavender to-charm-pink rounded-2xl mb-4 flex items-center justify-center">
           <div class="text-center text-white">
@@ -545,9 +622,15 @@
          </div>
          <h3 class="font-display text-xl font-semibold text-gray-800 mb-2">Weekly Planners</h3>
          <p class="text-gray-600 text-sm mb-4">See your entire week at a glance with weekly spreads and goal tracking.</p>
-         <div class="flex items-center justify-between"><span class="text-charm-rose font-bold text-lg">$7.00</span> <button class="px-4 py-2 bg-charm-lavender/30 text-charm-lavender rounded-full text-sm font-medium hover:bg-charm-lavender/50 transition-colors"> View Details </button>
+         <div class="flex items-center justify-between"><span class="text-charm-rose font-bold text-lg">$7.00</span> 
+         
+          <a href="weekly-planner.html" class="px-4 py-2 bg-charm-lavender/20 text-charm-lavender rounded-full text-sm font-medium hover:bg-charm-lavender/40 transition-colors inline-block">
+            View Details
+          </a>
          </div>
-        </div><!-- Business Planner -->
+        </div>
+        
+        <!-- Business Planner -->
         <div class="product-card bg-white rounded-3xl p-6 shadow-lg">
          <div class="w-full h-40 bg-gradient-to-br from-charm-sky to-charm-blue rounded-2xl mb-4 flex items-center justify-center">
           <div class="text-center text-white">
@@ -559,7 +642,9 @@
          <p class="text-gray-600 text-sm mb-4">Professional planning with project tracking, meetings, and financial goals.</p>
          <div class="flex items-center justify-between"><span class="text-charm-rose font-bold text-lg">$12.00</span> <button class="px-4 py-2 bg-charm-sky/30 text-charm-blue rounded-full text-sm font-medium hover:bg-charm-sky/50 transition-colors"> View Details </button>
          </div>
-        </div><!-- Social Media Planner -->
+        </div>
+        
+        <!-- Social Media Planner -->
         <div class="product-card bg-white rounded-3xl p-6 shadow-lg">
          <div class="w-full h-40 bg-gradient-to-br from-charm-rose to-charm-lavender rounded-2xl mb-4 flex items-center justify-center">
           <div class="text-center text-white">
@@ -572,7 +657,9 @@
          <div class="flex items-center justify-between"><span class="text-charm-rose font-bold text-lg">$10.00</span> <button class="px-4 py-2 bg-charm-rose/20 text-charm-rose rounded-full text-sm font-medium hover:bg-charm-rose/40 transition-colors"> View Details </button>
          </div>
         </div>
-       </div><!-- Additional Planners -->
+       </div>
+       
+       <!-- Additional Planners -->
        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="product-card bg-white rounded-2xl p-5 shadow-lg flex items-center gap-4">
          <div class="w-16 h-16 bg-gradient-to-br from-charm-pink to-charm-rose rounded-xl flex items-center justify-center flex-shrink-0"><span class="text-white font-display font-bold">📚</span>
@@ -581,10 +668,12 @@
           <h3 class="font-semibold text-gray-800">Student Planner</h3>
           <p class="text-sm text-gray-600">Academic year planning</p><span class="text-charm-rose font-semibold text-sm">$9.00</span>
          </div>
+
         </div>
         <div class="product-card bg-white rounded-2xl p-5 shadow-lg flex items-center gap-4">
          <div class="w-16 h-16 bg-gradient-to-br from-charm-lavender to-charm-blue rounded-xl flex items-center justify-center flex-shrink-0"><span class="text-white font-display font-bold">💰</span>
          </div>
+
          <div>
           <h3 class="font-semibold text-gray-800">Budget Planner</h3>
           <p class="text-sm text-gray-600">Financial tracking</p><span class="text-charm-rose font-semibold text-sm">$8.00</span>
@@ -593,15 +682,19 @@
         <div class="product-card bg-white rounded-2xl p-5 shadow-lg flex items-center gap-4">
          <div class="w-16 h-16 bg-gradient-to-br from-charm-sky to-charm-lavender rounded-xl flex items-center justify-center flex-shrink-0"><span class="text-white font-display font-bold">🌿</span>
          </div>
+
          <div>
           <h3 class="font-semibold text-gray-800">Wellness Planner</h3>
           <p class="text-sm text-gray-600">Health &amp; mindfulness</p><span class="text-charm-rose font-semibold text-sm">$9.00</span>
          </div>
         </div>
+
        </div>
       </div>
      </section>
-    </div><!-- CERTIFICATES PAGE -->
+    </div>
+    
+    <!-- CERTIFICATES PAGE -->
     <div id="page-certificates" class="page">
      <section class="py-12 sm:py-16 bg-gradient-to-br from-charm-pink/20 via-white to-charm-lavender/20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -653,7 +746,7 @@
         </div>
         <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl mb-12">
          <div class="prose prose-lg max-w-none">
-          <p id="about-text-full" class="text-gray-600 leading-relaxed text-lg mb-6">Welcome to Ralu's Charm — a creative design brand dedicated to bringing elegance and charm to your digital world. We specialize in crafting stunning mockups, thoughtfully designed planners, and custom digital products that help you express your unique style.</p>
+          <p id="about-text-full" class="text-gray-600 leading-relaxed text-lg mb-6">Welcome to <b class="text-charm-rose">Ralu's Charm</b> — a creative design brand dedicated to bringing elegance and charm to your digital world. We specialize in crafting stunning mockups, thoughtfully designed planners, and custom digital products that help you express your unique style.</p>
           <p class="text-gray-600 leading-relaxed text-lg mb-6">Every creation at Ralu's Charm is infused with attention to detail and a passion for beautiful design. We believe that good design should be accessible to everyone, which is why we focus on creating products that are not only visually stunning but also easy to use and customize.</p>
           <p class="text-gray-600 leading-relaxed text-lg">Our mission is to help creators, entrepreneurs, and individuals bring their visions to life with professionally designed digital assets. Whether you're launching a brand, organizing your life, or celebrating achievements, Ralu's Charm has something special for you.</p>
          </div>
@@ -735,33 +828,46 @@
          <div class="bg-gradient-to-br from-charm-pink/20 to-charm-lavender/20 rounded-3xl p-8">
           <h2 class="font-display text-2xl font-semibold text-gray-800 mb-6">Follow Us</h2>
           <div class="flex gap-4">
+  
+            <!--LNKD ACCOUNT - CONTACT-->
             <a href="https://www.linkedin.com/company/111130248/" target="_blank" class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
-              <svg class="w-7 h-7 text-charm-rose" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0.5 8h4V24h-4V8zM8 8h3.8v2.2h.05c.53-1 1.84-2.2 3.79-2.2C19.6 8 21 10.2 21 13.6V24h-4v-9c0-2.1-.75-3.5-2.6-3.5-1.4 0-2.3.9-2.7 1.8-.1.3-.1.7-.1 1.1V24H8V8z"/>
-              </svg>
+               <svg class="w-6 h-6 text-charm-rose" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452H16.89v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.346V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.604 0 4.268 2.372 4.268 5.455v6.286zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM7.119 20.452H3.555V9h3.564v11.452z"/>
+               </svg>
             </a>
+
+            <!--PIN ACCOUNT - CONTACT-->
           <a href="https://ro.pinterest.com/ralu_charm25/" target="_blank" class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
             <svg class="w-7 h-7 text-charm-rose" fill="currentColor" viewbox="0 0 24 24">
               <path d="M12 0c-6.627 0-12 5.372-12 12 0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146 1.124.347 2.317.535 3.554.535 6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z" />
             </svg>
           </a> 
-          <a href="#" class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
-            <svg class="w-7 h-7 text-charm-rose" fill="currentColor" viewbox="0 0 24 24">
-              <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+
+            <!--IG ACCOUNT - CONTACT-->
+          <a href="https://www.instagram.com/ralus.charm/" class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
+            <svg class="w-5 h-5 text-charm-rose" fill="currentColor" viewbox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
             </svg>
           </a> 
+        
+          <!--
+          // THE PART WITH YT IS COMMENTED
+
           <a href="#" class="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
             <svg class="w-7 h-7 text-charm-rose" fill="currentColor" viewbox="0 0 24 24">
               <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z" />
             </svg>
           </a>
+          -->
+          
           </div>
-          <p class="text-gray-600 mt-4 text-sm">
+          <!--<p class="text-gray-600 mt-4 text-sm">
           LinkedIn: <a href="https://www.linkedin.com/company/111130248/" target="_blank" class="text-blue-600 hover:underline">
             Connect on LinkedIn
-          </a><br> Pinterest: @ralu_charm25</p>
+          </a><br> Pinterest: @ralu_charm25</p> -->
          </div>
-        </div><!-- Contact Form -->
+        </div>
+        <!-- Contact Form -->
         <div class="bg-white rounded-3xl p-8 shadow-xl">
          <h2 class="font-display text-2xl font-semibold text-gray-800 mb-6">Send a Message</h2>
          <form id="contact-form" onsubmit="handleContactSubmit(event)">
@@ -787,30 +893,46 @@
     <div id="page-announcements" class="page">
      <section class="py-12 sm:py-16 bg-gradient-to-br from-charm-pink/20 via-white to-charm-rose/20 min-h-screen">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
        <div class="text-center mb-12">
         <h1 class="font-display text-4xl sm:text-5xl font-bold text-gray-800 mb-4">📢 <span class="gradient-text">Announcements</span></h1>
         <p class="text-gray-600 max-w-2xl mx-auto">Stay updated with our latest news, launches, and promotions</p>
        </div>
-       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"><!-- Announcement Card 1 -->
+
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Announcement Card 1 -->
         <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-shadow">
-         <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-charm-rose/20 text-charm-rose text-xs font-semibold rounded-full">NEW</span> <span class="text-gray-400 text-sm">January 2025</span>
+         <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-charm-pink/20 text-charm-rose text-xs font-semibold rounded-full">MOST IMPORTANT</span> <span class="text-gray-400 text-sm">August 2026</span>
          </div>
-         <h3 class="font-display text-xl font-semibold text-gray-800 mb-3">2025 Planner Collection Launch! 🎉</h3>
-         <p class="text-gray-600 text-sm leading-relaxed">Our brand new 2025 planner collection is here! Featuring beautiful pastel designs, hyperlinked tabs, and everything you need to organize your year in style.</p>
-        </div><!-- Announcement Card 2 -->
+         <h3 class="font-display text-xl font-semibold text-gray-800 mb-3">Ralu's Charm Website Launch! 🎉</h3>
+         <p class="text-gray-600 text-sm leading-relaxed">Our website is currently under development, so some features may not work as expected.</p>
+        </div>
+        
+        <!-- THIS PART IS COMMENTED - WORK IN PROGRESS 
+         
+        // Announcement Card 2
         <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-shadow">
          <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-charm-lavender/30 text-charm-lavender text-xs font-semibold rounded-full">PROMO</span> <span class="text-gray-400 text-sm">Limited Time</span>
          </div>
          <h3 class="font-display text-xl font-semibold text-gray-800 mb-3">New Year Sale - 25% Off! ✨</h3>
          <p class="text-gray-600 text-sm leading-relaxed">Celebrate the new year with us! Get 25% off all digital planners and mockup bundles. Use code CHARM2025 at checkout.</p>
-        </div><!-- Announcement Card 3 -->
+        </div>
+        
+        Announcement Card 3 
         <div class="bg-white rounded-3xl p-6 shadow-lg hover:shadow-xl transition-shadow">
          <div class="flex items-center gap-2 mb-4"><span class="px-3 py-1 bg-charm-sky/30 text-charm-blue text-xs font-semibold rounded-full">UPDATE</span> <span class="text-gray-400 text-sm">Coming Soon</span>
          </div>
          <h3 class="font-display text-xl font-semibold text-gray-800 mb-3">New Mockup Templates 💻</h3>
          <p class="text-gray-600 text-sm leading-relaxed">We're working on an exciting new collection of device mockups featuring the latest tech. Stay tuned for the launch!</p>
         </div>
+        
+        
+      -->
+        
+
        </div>
+
       </div>
      </section>
     </div><!-- EVENTS PAGE (New Tab Content) -->
@@ -834,7 +956,8 @@
       </div>
      </section>
     </div>
-   </main><!-- Footer -->
+   </main>
+   <!-- Footer -->
    <footer class="bg-gray-900 text-white py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
@@ -849,7 +972,7 @@
       </div> 
 
        </div>
-       <p class="text-gray-400 text-sm leading-relaxed max-w-md">Creating beautiful digital designs that bring charm and elegance to your creative projects. Thank you for choosing us!</p>
+       <p class="text-gray-400 text-sm leading-relaxed max-w-md">Creating beautiful digital designs that bring charm and elegance to your creative projects. Thank you for choosing us! 💖</p>
       </div>
       <div>
        <h3 class="font-semibold mb-4">Quick Links</h3>
@@ -875,6 +998,7 @@
      </div>
     </div>
    </footer>
+
   </div>
   <script>
     // Default configuration
@@ -886,7 +1010,7 @@
       about_text: "Welcome to Ralu's Charm — a creative design brand dedicated to bringing elegance and charm to your digital world. We specialize in crafting stunning mockups, thoughtfully designed planners, and custom digital products that help you express your unique style. Every creation is infused with attention to detail and a passion for beautiful design.",
       contact_email: "ralu.charm@gmail.com",
       contact_address: "123 Creative Street, Design City, DC 12345",
-      social_instagram: "@raluscharm",
+      social_instagram: "@ralus.charm",
       social_pinterest: "@ralu_charm25",
       primary_color: "#ff8fab",
       secondary_color: "#dac2e2",
